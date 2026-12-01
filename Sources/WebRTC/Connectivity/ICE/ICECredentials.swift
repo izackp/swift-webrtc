@@ -8,7 +8,11 @@
 /// convenience is gated host-only.
 
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 #endif
 
 /// ICE credential pair for connectivity checks

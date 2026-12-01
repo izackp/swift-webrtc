@@ -14,7 +14,11 @@
 /// the Embedded build.
 
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 
 /// Reassembles fragmented messages.
 ///

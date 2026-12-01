@@ -20,7 +20,11 @@ import Logging
 // build needs the explicit `_Concurrency` import to bring them into scope.
 import _Concurrency
 #if canImport(Foundation)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 #endif
 
 /// A WebRTC Direct connection over UDP

@@ -9,7 +9,11 @@
 
 import SSLCrypto
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 #endif
 
 /// The concrete MESSAGE-INTEGRITY HMAC-SHA1 for every build.

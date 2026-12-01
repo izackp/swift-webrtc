@@ -6,7 +6,11 @@
 /// `isSTUN([UInt8])`, `decode(from: [UInt8])`) directly.
 
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 
 extension STUNMessage {
     // MARK: - Defaulted convenience inits (random transaction ID)

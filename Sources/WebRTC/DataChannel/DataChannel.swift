@@ -12,7 +12,11 @@
 
 import Synchronization
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 #endif
 
 /// Data channel state.

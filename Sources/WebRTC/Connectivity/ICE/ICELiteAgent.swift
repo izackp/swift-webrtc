@@ -20,7 +20,11 @@ import Synchronization
 // Re-export the Embedded-clean core so existing call sites keep using
 // `ICELite.ICEState` / `ICELite.ICEValidationError` unchanged.
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 #endif
 
 /// ICE Lite agent for server-side connectivity checks.

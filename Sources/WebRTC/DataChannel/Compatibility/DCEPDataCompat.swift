@@ -10,7 +10,11 @@
 /// (`DataChannelWireError.rethrowUnwrapped`) lives in `DCEPErrorBridge.swift`.
 
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 
 // MARK: - DCEPOpen (Data surface)
 

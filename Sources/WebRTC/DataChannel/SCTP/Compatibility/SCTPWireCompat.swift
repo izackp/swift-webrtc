@@ -14,7 +14,11 @@
 /// `SCTPErrorBridge.swift` (no Foundation).
 
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 
 // Optional `[UInt8]?` <-> `Data` bridges. `AssembledMessage.data` is `[UInt8]`
 // in the Embedded-clean core, so `someMessage?.data` is `[UInt8]?`; these let

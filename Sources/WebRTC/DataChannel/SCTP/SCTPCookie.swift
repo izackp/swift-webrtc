@@ -15,7 +15,11 @@
 /// an injected `nowMillis`, so this wrapper is gated out of the Embedded build.
 
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 
 /// SCTP Cookie for secure handshake validation (`Data`-based adapter surface).
 struct SCTPCookie: Sendable, Equatable {

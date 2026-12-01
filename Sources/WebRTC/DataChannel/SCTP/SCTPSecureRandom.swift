@@ -42,7 +42,11 @@ enum SCTPSecureRandom {
 }
 
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 
 extension SCTPSecureRandom {
     /// `count` fresh random bytes as `Data`. Host-only convenience kept for the

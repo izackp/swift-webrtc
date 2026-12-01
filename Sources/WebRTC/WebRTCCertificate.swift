@@ -17,7 +17,11 @@ import SSLCrypto
 import SSLASN1
 import SSLX509
 #if canImport(Foundation)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 #endif
 #if canImport(Darwin)
 import Darwin

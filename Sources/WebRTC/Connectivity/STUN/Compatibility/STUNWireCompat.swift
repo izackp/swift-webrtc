@@ -11,7 +11,11 @@
 /// Embedded path too) live in `STUNErrorBridge.swift` (no Foundation).
 
 #if !hasFeature(Embedded) && !os(WASI)
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
 import Foundation
+#endif
 
 // MARK: - Byte-array <-> Data equality bridges
 
